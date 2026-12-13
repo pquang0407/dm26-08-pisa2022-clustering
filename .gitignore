@@ -1,0 +1,20 @@
+# Dữ liệu lớn & file thô SPSS (không đẩy lên Git)
+*.sav
+*.sas7bdat
+*.parquet
+*.zip
+data/raw/
+data/processed/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+*.egg-info/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
