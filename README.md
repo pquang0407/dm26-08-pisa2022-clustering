@@ -54,7 +54,8 @@ Trên **`77` hệ thống giáo dục** đầy đủ `9` chỉ số (loại minh
 | **C4** | **Chuyển tiếp trung bình–khá — có `VNM`** (`VNM, TUR, BRN, MYS, CHL...`) | `16` | `424.10` | `50.68%` | `-0.45` | `31.38` | `37.41%` | `+0.02` |
 | **C5** | Đang phát triển, thách thức nền tảng (`IDN, THA, PHL, KHM, BRA...`) | `23` | `368.42` | `77.42%` | `-1.03` | `18.39` | `34.06%` | `+0.02` |
 
-* **Vị trí & khác biệt của Việt Nam (Q2):** Tách hẳn khỏi nhóm Đông Nam Á `C5` (`IDN, THA, PHL, KHM`); trong cùng cụm `C4`, Việt Nam vượt trội **`+45.30` điểm Toán** (`469.40` vs `424.10`), giảm **`-22.52%` dưới Mức 2** (`28.16%` vs `50.68%`), kỷ luật lớp cao hơn hẳn (`+0.39` vs `+0.02`), nhưng bị kéo vào `C4` do `ESCS` thấp hơn nhiều (`-1.29` vs `-0.45`).
+* **Vị trí & khác biệt của Việt Nam (Q2):** Tách hẳn khỏi nhóm Đông Nam Á `C5` (`IDN, THA, PHL, KHM`); trong cùng cụm `C4`, Việt Nam vượt trội **`+45.30` điểm Toán** (`469.40` vs `424.10`), giảm **`-22.52%` dưới Mức 2** (`28.16%` vs `50.68%`), kỷ luật lớp cao hơn hẳn (`+0.39` vs `+0.02`), nhưng nằm ở `C4` gắn liền với nền tảng `ESCS` thấp hơn nhiều (`-1.29` vs `-0.45`).
+* **Phát hiện độ nhạy `ESCS` (`Jaccard = 0.0000`) & Độ vững với Đọc hiểu:** Khi loại riêng `ESCS_mean` hoặc `ESCS_slope_MATH` trong kiểm định LOFO, `Jaccard` nhóm bạn đồng cụm của Việt Nam rơi về **`0.0000`** và Việt Nam dịch chuyển thẳng sang đứng chung nhóm 6 hệ thống Đông Á dẫn đầu (`HKG, JPN, KOR, MAC, SGP, TAP`). Ngược lại, khi loại `READ_mean`, `ARI = 0.9613` (`Jaccard = 0.9375`), khẳng định phân cụm ít nhạy với lưu ý hạn chế so sánh môn Đọc hiểu của OECD cho Việt Nam.
 * **Top 5 hệ thống gần Việt Nam nhất (khoảng cách Euclid chuẩn hóa):** `TUR` (`2.22`), `HKG` (`2.34`), `QUR` (`2.43`), `BRN` (`2.55`), `MYS` (`2.75`).
 
 ### 2.4. Kết quả phân cụm học sinh Việt Nam & Kiểm toán chuẩn OECD (`notebooks/03_vietnam_student_clustering.ipynb` — Tuần 3, Q3–Q5)
@@ -68,8 +69,8 @@ Trên **`6,068` học sinh Việt Nam** (`939,459` học sinh theo trọng số 
 | **S3** | Rủi ro tâm lý, lo âu & bắt nạt cao | `22.63%` | **`447.34 ± 4.91`** | `35.90%` | `443.26 ± 5.17` | `457.86 ± 4.81` | `BULLIED = +0.58`, `ANXMAT = +1.07`, `MATHEFF = -1.17` |
 | **S4** | Bất lợi `ESCS` sâu, môi trường ổn định | `31.17%` | **`443.52 ± 3.73`** | `37.88%` | `438.97 ± 3.99` | `453.90 ± 3.47` | `ESCS = -2.09`, `ICTRES = -1.89`, `BULLIED = -0.80` |
 
-* **Phát hiện ngoại kiểm (Q4):** Khoảng cách `S1 − S4 = +70.67` điểm Toán (`z = +10.45`, `p < 0.001`). Nhóm vượt khó `S2` đạt trên trung bình OECD (`472.36`) và vượt `S3/S4` từ `+27.71` đến `+31.53` điểm (`p < 0.001`). Riêng `S3 − S4 = +3.82` điểm không có ý nghĩa thống kê (`p = 0.5356`).
-* **Kiểm toán phương pháp đúng vs sai (Q5):** Dùng cách tính ngây thơ (bỏ trọng số `W_FSTUWT`, chỉ dùng `PV1`, `SE = sd/sqrt(n)`) làm **đánh giá thấp sai số chuẩn `SE` tới `3.60` lần trên toàn quốc (`1.09` vs `3.93`)** và **`1.67–2.80` lần trong từng cụm**, gây nguy cơ dương tính giả nghiêm trọng.
+* **Phát hiện ngoại kiểm (Q4 — kiểm định chênh lệch trực tiếp trên `80` trọng số lặp Fay's BRR):** Khoảng cách `S1 − S4 = +70.67` điểm Toán (`SE_diff = 6.20`, `z = +11.40`, `p < 0.001`). Nhóm vượt khó `S2` đạt trên trung bình OECD (`472.36`) và cao hơn `S3/S4` từ `+27.71` (`SE_diff = 5.22`) đến `+31.53` điểm (`SE_diff = 4.40`, `p < 0.001`). Riêng cặp `S3 − S4 = +3.82` điểm (`SE_diff = 3.76`, `p = 0.3098`) chưa đủ bằng chứng ở mức `5%` để bác bỏ giả thuyết không có khác biệt.
+* **Kiểm toán phương pháp đúng vs sai (Q5):** Cách tính ngây thơ (thay đổi đồng thời 3 yếu tố: bỏ `W_FSTUWT`, chỉ dùng `PV1`, và dùng `SE` mẫu ngẫu nhiên đơn `sd/sqrt(n)` thay vì `Fay's BRR`) làm **đánh giá thấp sai số chuẩn `SE` tới `3.60` lần trên toàn quốc (`1.09` vs `3.93`)** và **`1.67–2.80` lần trong từng cụm**, trong đó yếu tố chi phối mạnh nhất là bỏ qua hiệu ứng thiết kế cụm trường học (`ICC = 40.96%`).
 
 ---
 
@@ -101,8 +102,12 @@ dm26-08-pisa2022-clustering/
 
 ## 4. Hướng dẫn cài đặt & thứ tự chạy
 
-* **Yêu cầu phần cứng:** Laptop 8 GB RAM, không cần GPU.
-* **Thời gian chạy ước tính:** Trích xuất Parquet từ `.sav`: `~45 giây` (chạy 1 lần duy nhất); Notebook `01_eda_pisa2022.ipynb`: `~25 giây`.
+* **Yêu cầu phần cứng & môi trường kiểm chứng:** Laptop `8 GB` RAM, không cần GPU; đã kiểm chứng chạy sạch `0` lỗi trên `Python 3.12` (`pandas`, `numpy`, `scikit-learn`, `scipy`, `pyreadstat`, `matplotlib`, `seaborn`).
+* **Thời gian chạy ước tính:**
+  * `data/extract_parquet.py` (chạy 1 lần duy nhất): `~45 giây`.
+  * `notebooks/01_eda_pisa2022.ipynb`: `~25 giây`.
+  * `notebooks/02_country_clustering.ipynb`: `~35 giây`.
+  * `notebooks/03_vietnam_student_clustering.ipynb`: `~75 giây`.
 
 ```bash
 # 1. Clone kho mã nguồn
@@ -115,8 +120,10 @@ pip install -r requirements.txt
 # 3. Tải 2 file SPSS (.sav) từ OECD (xem data/README_DATA.md) đặt vào data/raw/ rồi trích Parquet
 python data/extract_parquet.py
 
-# 4. Chạy Notebook Tuần 1 (tự động xuất bảng CSV & biểu đồ PNG vào results/)
-jupyter notebook notebooks/01_eda_pisa2022.ipynb
+# 4. Chạy tuần tự 3 Notebook (tự động xuất bảng CSV & biểu đồ PNG vào results/)
+python -m nbconvert --to notebook --execute --inplace notebooks/01_eda_pisa2022.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/02_country_clustering.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/03_vietnam_student_clustering.ipynb
 ```
 
 ---
@@ -134,5 +141,9 @@ jupyter notebook notebooks/01_eda_pisa2022.ipynb
 
 ## 6. Trích dẫn & Giới hạn phân tích
 
-* **Nguồn dữ liệu:** OECD (2023), *PISA 2022 Database*, https://www.oecd.org/en/data/datasets/pisa-2022-database.html.
-* **Giới hạn:** PISA 2022 là dữ liệu khảo sát cắt ngang (*cross-sectional*), mọi phát hiện chỉ phản ánh tương quan và cấu trúc hồ sơ, **không suy diễn quan hệ nhân quả**; các chỉ số thái độ tự báo cáo (`WLE`) có thể chịu ảnh hưởng khác biệt văn hóa giữa các quốc gia.
+* **Nguồn dữ liệu & Tài liệu kỹ thuật:**
+  * OECD (2023), *PISA 2022 Database*, https://www.oecd.org/en/data/datasets/pisa-2022-database.html.
+  * OECD (2024), *PISA 2022 Technical Report*, OECD Publishing, Paris.
+  * OECD (2009), *PISA Data Analysis Manual: SPSS (2nd Edition)*, Chapter 11 (Replicate weights & difference SE).
+  * OECD (2023), *PISA 2022 Results (Volume I & II) — Country Notes: Viet Nam* (lưu ý hạn chế khả năng so sánh trực tiếp điểm Đọc hiểu `READ` của Việt Nam với các quốc gia khác).
+* **Giới hạn:** PISA 2022 là dữ liệu khảo sát cắt ngang (*cross-sectional*), mọi phát hiện chỉ phản ánh mối liên hệ thống kê và cấu trúc hồ sơ, **không suy diễn quan hệ nhân quả**; các chỉ số thái độ tự báo cáo (`WLE`) có thể chịu ảnh hưởng khác biệt văn hóa giữa các quốc gia.

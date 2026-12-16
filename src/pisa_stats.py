@@ -179,3 +179,51 @@ def pv_fay_brr_mean_se(
         "ci95_low": theta_bar - 1.96 * se,
         "ci95_high": theta_bar + 1.96 * se,
     }
+
+
+def pv_fay_brr_diff_se(
+    df_a: pd.DataFrame,
+    df_b: pd.DataFrame,
+    domain: str,
+    weight_col: str = "W_FSTUWT",
+    rep_prefix: str = "W_FSTURWT",
+    n_rep: int = 80,
+    fay_k: float = 0.5,
+) -> dict[str, float]:
+    """Exact OECD PISA Fay's BRR SE for the difference between two subgroup means
+    from the same complex survey sample (accounts for non-zero covariance across
+    the 80 replicate weights and 10 Plausible Values, OECD PISA Manual Ch. 11).
+    """
+    pvs = pv_cols(domain)
+    rep_cols = [f"{rep_prefix}{r}" for r in range(1, n_rep + 1)]
+
+    def _prep(sub: pd.DataFrame):
+        Y = sub[pvs].to_numpy(dtype=np.float64)
+        w = sub[weight_col].to_numpy(dtype=np.float64)
+        R = sub[rep_cols].to_numpy(dtype=np.float64)
+        valid = np.all(np.isfinite(Y), axis=1) & np.isfinite(w) & (w > 0)
+        Y, w, R = Y[valid], w[valid], R[valid]
+        theta_m = (w[:, None] * Y).sum(axis=0) / w.sum()        # (10,)
+        theta_rm = (R.T @ Y) / R.sum(axis=0)[:, None]           # (80, 10)
+        return theta_m, theta_rm
+
+    ta_m, ta_rm = _prep(df_a)
+    tb_m, tb_rm = _prep(df_b)
+
+    diff_m = ta_m - tb_m                                        # (10,)
+    diff_bar = float(diff_m.mean())
+    diff_rm = ta_rm - tb_rm                                     # (80, 10)
+
+    fay_factor = 1.0 / (n_rep * (1.0 - fay_k) ** 2)
+    v_samp = float((fay_factor * np.sum((diff_rm - diff_m[None, :]) ** 2, axis=0)).mean())
+    m = len(pvs)
+    v_imp = float(np.sum((diff_m - diff_bar) ** 2) / (m - 1))
+    se = float(np.sqrt(v_samp + (1.0 + 1.0 / m) * v_imp))
+    return {
+        "diff": diff_bar,
+        "se_diff": se,
+        "sampling_var": v_samp,
+        "imputation_var": v_imp,
+        "ci95_low": diff_bar - 1.96 * se,
+        "ci95_high": diff_bar + 1.96 * se,
+    }
