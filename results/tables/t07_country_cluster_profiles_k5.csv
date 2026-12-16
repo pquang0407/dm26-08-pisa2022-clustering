@@ -1,0 +1,6 @@
+Cluster_ID,Cluster_Name,So_nuoc,Ty_le_OECD_pct,MATH_mean,READ_mean,SCIE_mean,MATH_below_L2,ESCS_mean,ESCS_slope_MATH,ICC_MATH_pct,BELONG_mean,DISCLIM_mean
+1,C1: Dinh cao Dong A (Ky luat cao),6,33.3,546.15,516.52,539.46,12.18,-0.1,39.62,36.45,-0.07,0.53
+2,C2: Phat trien dong deu (ICC thap),16,93.8,480.96,486.29,494.17,26.18,0.21,37.31,20.5,-0.05,-0.06
+3,C3: Chau Au luc dia (Phan hoa truong manh),16,81.2,475.04,469.93,482.31,29.55,-0.04,44.17,47.7,0.05,0.02
+4,C4: Chuyen tiep trung binh-kha (co VNM),16,18.8,424.1,416.23,431.32,50.68,-0.45,31.38,37.41,-0.15,0.02
+5,C5: Dang phat trien (Thach thuc nen tang),23,8.7,368.42,372.49,382.31,77.42,-1.03,18.39,34.06,-0.18,0.02

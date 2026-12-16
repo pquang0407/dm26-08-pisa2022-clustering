@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.10%2B-1D3557?style=flat-square)
 ![Data](https://img.shields.io/badge/Data-OECD%20PISA%202022%20(613%2C744%20students)-0B7A75?style=flat-square)
 ![Methodology](https://img.shields.io/badge/Stats-10%20PVs%20%2B%20W__FSTUWT%20%2B%20Fay's%20BRR-2A9D8F?style=flat-square)
-![Progress](https://img.shields.io/badge/Progress-Week%201%20Completed-1D3557?style=flat-square)
+![Progress](https://img.shields.io/badge/Progress-Week%202%20Completed-1D3557?style=flat-square)
 ![License](https://img.shields.io/badge/Data%20Source-OECD%20Open%20Data-6C757D?style=flat-square)
 
 ---
@@ -42,6 +42,21 @@ flowchart LR
 * **Hồ sơ tâm lý & môi trường học tập đặc trưng của học sinh Việt Nam:** Lo âu Toán cao (`ANXMAT = +0.45`), tự tin Toán thấp (`MATHEFF = -0.62`), cảm giác thuộc về trường thấp (`BELONG = -0.28`), nhưng **hỗ trợ giáo viên (`TEACHSUP = +0.45`)**, **kỷ luật lớp học (`DISCLIM = +0.39`)**, **kiên trì (`MATHPERS = +0.34`)** cao vượt chuẩn OECD và **bắt nạt học đường (`BULLIED = -0.43`)** thấp hơn nhiều so với OECD.
 * **Chất lượng dữ liệu & Missing:** `ICTHOME` và `ICTQUAL` thiếu **`100%`** tại Việt Nam (không tham gia mô-đun bảng hỏi phụ ICT), trong khi **`ICTRES`** chỉ thiếu **`0.02%`** và `11` chỉ số còn lại thiếu `< 2.5%` → dùng `ICTRES` thay thế.
 
+### 2.3. Kết quả phân cụm cấp quốc gia (`notebooks/02_country_clustering.ipynb` — Tuần 2, Q1–Q2)
+
+Trên **`77` hệ thống giáo dục** đầy đủ `9` chỉ số (loại minh bạch `3` hệ thống thiếu `CRI`, `ISR`, `KSV`), chọn **`K = 5`** (`K-Means Silhouette = 0.2437`, `Davies–Bouldin = 1.2922`; **độ đồng thuận K-Means vs Ward: `ARI = 0.7871`**; độ ổn định bỏ lần lượt từng chỉ số `LOFO ARI` trung bình **`0.761`**):
+
+| Cụm | Tên nhóm hệ thống giáo dục | Số nước | Toán TB | Dưới Mức 2 (%) | `ESCS` TB | Độ dốc `ESCS` | `ICC` (%) | `DISCLIM` |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **C1** | Đỉnh cao Đông Á (`SGP, MAC, TAP, HKG, JPN, KOR`) | `6` | `546.15` | `12.18%` | `-0.10` | `39.62` | `36.45%` | `+0.53` |
+| **C2** | Phát triển đồng đều, ít phân hóa trường (`FIN, EST, CAN, AUS, USA...`) | `16` | `480.96` | `26.18%` | `+0.21` | `37.31` | **`20.50%`** | `-0.06` |
+| **C3** | Châu Âu lục địa, phân hóa trường mạnh (`CHE, DEU, FRA, NLD, POL...`) | `16` | `475.04` | `29.55%` | `-0.04` | `44.17` | **`47.70%`** | `+0.02` |
+| **C4** | **Chuyển tiếp trung bình–khá — có `VNM`** (`VNM, TUR, BRN, MYS, CHL...`) | `16` | `424.10` | `50.68%` | `-0.45` | `31.38` | `37.41%` | `+0.02` |
+| **C5** | Đang phát triển, thách thức nền tảng (`IDN, THA, PHL, KHM, BRA...`) | `23` | `368.42` | `77.42%` | `-1.03` | `18.39` | `34.06%` | `+0.02` |
+
+* **Vị trí & khác biệt của Việt Nam (Q2):** Tách hẳn khỏi nhóm Đông Nam Á `C5` (`IDN, THA, PHL, KHM`); trong cùng cụm `C4`, Việt Nam vượt trội **`+45.30` điểm Toán** (`469.40` vs `424.10`), giảm **`-22.52%` dưới Mức 2** (`28.16%` vs `50.68%`), kỷ luật lớp cao hơn hẳn (`+0.39` vs `+0.02`), nhưng bị kéo vào `C4` do `ESCS` thấp hơn nhiều (`-1.29` vs `-0.45`).
+* **Top 5 hệ thống gần Việt Nam nhất (khoảng cách Euclid chuẩn hóa):** `TUR` (`2.22`), `HKG` (`2.34`), `QUR` (`2.43`), `BRN` (`2.55`), `MYS` (`2.75`).
+
 ---
 
 ## 3. Cấu trúc kho mã nguồn
@@ -58,7 +73,8 @@ dm26-08-pisa2022-clustering/
 │   ├── __init__.py
 │   └── pisa_stats.py                          # Hàm chuẩn OECD: W_FSTUWT, 10 PVs, ICC, Fay's BRR SE
 ├── notebooks/
-│   └── 01_eda_pisa2022.ipynb                  # [Tuần 1] Kiểm chứng công thức OECD & EDA (6 biểu đồ)
+│   ├── 01_eda_pisa2022.ipynb                  # [Tuần 1] Kiểm chứng công thức OECD & EDA (6 biểu đồ)
+│   └── 02_country_clustering.ipynb            # [Tuần 2] Chỉ số 77 nước, K-Means & Ward, Dendrogram, ARI (Q1–Q2)
 ├── results/
 │   ├── figures/                               # Biểu đồ PNG độ phân giải cao (đối chiếu báo cáo)
 │   └── tables/                                # Bảng kết quả CSV (đối chiếu báo cáo)
@@ -95,8 +111,8 @@ jupyter notebook notebooks/01_eda_pisa2022.ipynb
 | Tuần | Nội dung trọng tâm | Sản phẩm chính | Trạng thái |
 | :---: | :--- | :--- | :---: |
 | **Tuần 1** | Trích Parquet, cài hàm chuẩn PISA (`W_FSTUWT + 10 PV + Fay BRR`), EDA (`6` biểu đồ), đề xuất dự án. | `01_eda_pisa2022.ipynb`, `src/pisa_stats.py`, `De_xuat_Du_an_Tuan1_DM2608.docx`, `results/` | **Hoàn thành** |
-| **Tuần 2** | Tổng hợp bảng chỉ số `80` hệ thống giáo dục, K-Means & Ward, Dendrogram, ARI, độ ổn định bỏ từng chỉ số (Q1–Q2). | `02_country_clustering.ipynb`, bảng & hình `results/` | Tiếp theo |
-| **Tuần 3** | Phân cụm học sinh Việt Nam (K-Means & GMM/Ward) trên bối cảnh/thái độ, so sánh điểm 10 PV + Fay BRR SE vs cách tính sai (Q3–Q5). | `03_vietnam_student_clustering.ipynb`, bảng so sánh Q3–Q5 | Kế hoạch |
+| **Tuần 2** | Tổng hợp bảng chỉ số `77` hệ thống giáo dục, K-Means & Ward (`K=5`), Dendrogram, `ARI = 0.787`, độ ổn định LOFO (Q1–Q2). | `02_country_clustering.ipynb`, bảng `t05–t09` & hình `f07–f10` | **Hoàn thành** |
+| **Tuần 3** | Phân cụm học sinh Việt Nam (K-Means & GMM/Ward) trên bối cảnh/thái độ, so sánh điểm 10 PV + Fay BRR SE vs cách tính sai (Q3–Q5). | `03_vietnam_student_clustering.ipynb`, bảng so sánh Q3–Q5 | Tiếp theo |
 | **Tuần 4** | Báo cáo tổng kết 7 chương (15–25 trang), Slide (10–12 trang), kiểm tra tái lập và bảo vệ vấn đáp. | Trọn bộ 7 sản phẩm mục 4.1 | Kế hoạch |
 
 ---
